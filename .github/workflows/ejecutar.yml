@@ -1,0 +1,45 @@
+# Nombre del flujo de trabajo que aparecerá en la pestaña "Actions" de GitHub
+name: CI Pipeline
+
+# Define los eventos que dispararán la ejecución de este flujo de trabajo
+on:
+  # Se ejecuta cuando se hace un push a la rama "main"
+  push:
+    branches: [ main ]
+  # Se ejecuta cuando se abre o actualiza un pull request contra la rama "main"
+  pull_request:
+    branches: [ main ]
+
+# Agrupa todos los trabajos (jobs) que se ejecutarán
+jobs:
+  # Define un trabajo llamado "build". Puedes nombrarlo como quieras.
+  build:
+    # El tipo de máquina virtual en la que se ejecutará el trabajo
+    runs-on: ubuntu-latest
+
+    # La secuencia de pasos que se ejecutarán en el trabajo "build"
+    steps:
+      # 1. Clona tu repositorio en la máquina virtual
+      # La acción actions/checkout@v4 se encarga de esto
+      - name: Clonar el repositorio
+        uses: actions/checkout@v4
+
+      # 2. Configura el entorno, por ejemplo, una versión específica de Node.js
+      # Este ejemplo usa Node.js, pero puedes cambiarlo por Python, Java, Go, etc.
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20' # Puedes especificar la versión que necesites
+
+      # 3. Instala las dependencias del proyecto
+      # Este comando dependerá de tu gestor de paquetes (npm, yarn, pip, maven, etc.)
+      - name: Instalar dependencias
+        run: npm install
+
+      # 4. Ejecuta las pruebas unitarias o de integración
+      - name: Ejecutar pruebas
+        run: npm test
+
+      # 5. (Opcional) Construye el proyecto si es necesario
+      # - name: Construir el proyecto
+      #   run: npm run build
